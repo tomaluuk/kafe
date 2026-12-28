@@ -30,3 +30,19 @@ Later I want to implement Kubernetes as part of this project
 where each K8S cluster represents a team of Baristas. A working group of 
 Baristas might catch a norovirus, failing the cluster, and requiring 
 another team of Baristas (a fallback cluster) to take over the cafes Orders. 
+
+## Flow
+1. Customer prepares sends and order message via an order screen
+2. Completed order message is processed into an Order object, which gets
+an order number and is represented as a json object
+3. Barista receives the Order and prepares it
+4. A completed order is announced ready for pickup
+5. Customer listens to completed orders, and picks up only their own order
+
+Customer
+- Producer for topic "customer_order"
+- Consumer for topic "completed_order"
+
+Barista
+- Consumer for topic "customer_order"
+- Producer for topic "completed_order"
