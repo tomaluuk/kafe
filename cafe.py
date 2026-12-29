@@ -1,3 +1,4 @@
+from admin import create_topics
 from customer import Customer
 from order import Order
     
@@ -16,12 +17,14 @@ def create_order(customer: Customer, coffee_str: str) -> Order:
     return Order(coffee_str)
 
 def main():
+    create_topics()
     # for order in orders:
     #     prepare_order(order)
     #     complete_order(order)
     #     pick_up_completed_order(order)
     customer1 = Customer("Kille")
     customer2 = Customer("Kalle")
+    
     orders: list[Order] = [
         customer1.order_coffee("flat_white"),
         customer2.order_coffee("flat_white")
