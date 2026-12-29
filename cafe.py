@@ -1,3 +1,5 @@
+import asyncio
+
 from admin import create_topics
 from customer import Customer
 from order import Order
@@ -16,7 +18,7 @@ def create_order(customer: Customer, coffee_str: str) -> Order:
     customer.order_coffee(coffee_str)
     return Order(coffee_str)
 
-def main():
+async def main():
     create_topics()
     # for order in orders:
     #     prepare_order(order)
@@ -25,10 +27,10 @@ def main():
     customer1 = Customer("Kille")
     customer2 = Customer("Kalle")
     
-    orders: list[Order] = [
+    await asyncio.gather(
         customer1.order_coffee("flat_white"),
         customer2.order_coffee("flat_white")
-    ]
+    )
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())

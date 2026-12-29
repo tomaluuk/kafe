@@ -18,7 +18,6 @@ class Barista:
 
     def process_order(self, order_msg: str):
         order = Order.from_json(order_msg)
-        #TODO: get order number from "database" and process
         print(f"Processing order: {order}")
 
     def receive_orders(self):

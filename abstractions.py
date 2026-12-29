@@ -18,5 +18,5 @@ class Producer(ABC):
         finally:
             await self._producer.close()
 
-    def run(self, topic: str, payload: str):
-        asyncio.run(self.produce(topic, payload))
+    async def run(self, topic: str, payload: str):
+        await self.produce(topic, payload)

@@ -1,7 +1,7 @@
 from confluent_kafka import KafkaException
 from confluent_kafka.admin import AdminClient, NewTopic
 
-def create_topics():
+def create_topics() -> None:
     topics = ['customer_order', 'completed_order']
     admin_conf = {'bootstrap.servers': 'localhost:9092'}
 
@@ -23,6 +23,7 @@ def create_topics():
         if not topic_objects:
             print("All topics already exist. No new topics to create.")
             return
+        
         futures = admin.create_topics(topic_objects)
 
         for topic_name, future in futures.items():
